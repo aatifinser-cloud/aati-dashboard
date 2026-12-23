@@ -588,9 +588,13 @@ function doLogout(){
   sessionStorage.removeItem('aati');
   location.reload();
 }
-if(sessionStorage.getItem('aati')==='1'){
-  document.getElementById('login').style.display='none';
-  proceedAfterPassword();
+// auto-login on refresh runs at the very END of this script (see autoLogin() call below),
+// so every const/let used by init() is already defined.
+function autoLogin(){
+  if(sessionStorage.getItem('aati')==='1'){
+    document.getElementById('login').style.display='none';
+    proceedAfterPassword();
+  }
 }
 
 function init(){
@@ -1458,6 +1462,8 @@ function showToast(sig,sys){
     }
   }
 }
+
+autoLogin();
 </script>
 </body>
 </html>
